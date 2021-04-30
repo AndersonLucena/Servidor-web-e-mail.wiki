@@ -11,6 +11,6 @@ Documentação (sumário):
  
 Links da atividade:
  
-1. tal
+1. Instalação do Nginx no servidor
 2. tal
 3. tal
