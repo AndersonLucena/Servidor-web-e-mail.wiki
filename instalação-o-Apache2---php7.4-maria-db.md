@@ -9,6 +9,7 @@ sudo /etc/init.d/apache2 status
 ![](https://github.com/AndersonLucena/Servidor-web-e-mail/blob/master/Servidor%20Apache2/5.png)
 
 sudo /etc/init.d/mysql status
+![](https://github.com/AndersonLucena/Servidor-web-e-mail/blob/master/Servidor%20Apache2/6.png)
 
 ## criar hosts virtuais
 
