@@ -12,7 +12,6 @@ Documentação (Servidor web - e-mail ):
 Links da atividade:
  
 1. Instalação do Dovecot no Ubuntu Server
-2. Instalação do Nginx no servidor
-3. Instalação do Postfix
-4. Instalação do Roundcube Webmail no Ubuntu Server``
+2. Instalação do Postfix
+3. Instalação do Roundcube Webmail no Ubuntu Server
 
