@@ -13,7 +13,7 @@ Links da atividade:
  
 1. [Instalação do Dovecot no Ubuntu Server](https://github.com/AndersonLucena/Servidor-web-e-mail/wiki/Instala%C3%A7%C3%A3o-do-Dovecot)
 
-2. [Instalação do Postfix]([Instalação do Postfix](https://github.com/AndersonLucena/Servidor-web-e-mail/wiki/Instala%C3%A7%C3%A3o-do-Postfix))
+2. [Instalação do Postfix](https://github.com/AndersonLucena/Servidor-web-e-mail/wiki/Instala%C3%A7%C3%A3o-do-Postfix)
 
-3. Instalação do Roundcube Webmail no Ubuntu Server
+3. [Instalação do Roundcube Webmail no Ubuntu Server](https://github.com/AndersonLucena/Servidor-web-e-mail/wiki/Instala%C3%A7%C3%A3o-do-Roundcube-Webmail-no-Ubuntu-Server)
 
