@@ -3,12 +3,16 @@
 sudo apt-get install -f apache2 php7.4 mariadb-server phpmyadmin
 
 ![](https://github.com/AndersonLucena/Servidor-web-e-mail/blob/master/Servidor%20Apache2/0.png)
+
+
 ![](https://github.com/AndersonLucena/Servidor-web-e-mail/blob/master/Servidor%20Apache2/2.png)
 
 sudo /etc/init.d/apache2 status
+
 ![](https://github.com/AndersonLucena/Servidor-web-e-mail/blob/master/Servidor%20Apache2/5.png)
 
 sudo /etc/init.d/mysql status
+
 ![](https://github.com/AndersonLucena/Servidor-web-e-mail/blob/master/Servidor%20Apache2/6.png)
 
 ## criar hosts virtuais
@@ -41,6 +45,6 @@ sudo nano /etc/hosts
 
 sudo /etc/init.d/apache2 restart
 
-
+![](https://github.com/AndersonLucena/Servidor-web-e-mail/blob/master/Servidor%20Apache2/apache.png)
 
 
