@@ -3,4 +3,6 @@ O Postfix é um Agente de Transferência de E-mail (MTA) de código aberto popul
 
 Para instalar, execute o seguinte comando: $ sudo apt-get install postfix
 
-![](1.png)
+
+
+![Instalar Postfix](https://github.com/AndersonLucena/Servidor-web-e-mail/blob/master/Postfix/1.png)
