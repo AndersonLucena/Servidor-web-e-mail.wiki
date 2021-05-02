@@ -6,3 +6,6 @@ Para instalar, execute o seguinte comando: $ sudo apt-get install postfix
 
 
 ![Instalar Postfix](https://github.com/AndersonLucena/Servidor-web-e-mail/blob/master/Postfix/1.png)
+
+![](https://github.com/AndersonLucena/Servidor-web-e-mail/blob/master/Postfix/2.png)
+
