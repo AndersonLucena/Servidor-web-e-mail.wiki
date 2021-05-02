@@ -3,6 +3,3 @@ vamos utilizar o seguinte comando de instalação: $ sudo apt-get install doveco
 
 Depois , reinicie o dovecot: $ sudo service dovecot restart
 
-https://github.com/AndersonLucena/Servidor-web-e-mail/blob/master/Dovecot/2.png
-
-Para testar se está tudo certo com o dovecot, utilize: telnet localhost pop3
