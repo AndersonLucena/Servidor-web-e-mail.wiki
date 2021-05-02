@@ -1,3 +1,7 @@
 ![](https://github.com/AndersonLucena/Servidor-web-e-mail/blob/master/Dovecot/1.png)
 
 Você pode configurar o dovecot no diretório /etc/dovecot/dovecot.conf:
+
+https://github.com/AndersonLucena/Servidor-web-e-mail/blob/master/Dovecot/2.png
+
+Para testar se está tudo certo com o dovecot, utilize: telnet localhost pop3
