@@ -1,4 +1,4 @@
-![](https://github.com/AndersonLucena/Servidor-web-e-mail/blob/master/Dovecot/1.png)
+![configuração ](https://github.com/AndersonLucena/Servidor-web-e-mail/blob/master/Dovecot/2.png)![](https://github.com/AndersonLucena/Servidor-web-e-mail/blob/master/Dovecot/1.png)
 
 Você pode configurar o dovecot no diretório /etc/dovecot/dovecot.conf:
 
