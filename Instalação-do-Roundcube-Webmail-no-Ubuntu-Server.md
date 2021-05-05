@@ -83,7 +83,11 @@ GRANT ALL PRIVILEGES ON roundcubemail.* to 'roundcube'@'localhost';
 FLUSH PRIVILEGES;
 EXIT;
 
-### O seguinte comando diz ao MySQL para usar nosso usuário recém-criado para ler um arquivo /var/www/roundcube/SQL/mysql.initial.sqle aplicar a configuração ao banco de dados roundcubemail.
+### O seguinte comando diz ao MySQL para usar nosso usuário recém-criado para ler um arquivo
+
+/var/www/roundcube/SQL/mysql.initial.sqle 
+
+aplicar a configuração ao banco de dados roundcubemail.
 
 mysql -u roundcube -p roundcubemail < /var/www/roundcube/SQL/mysql.initial.sql
 
