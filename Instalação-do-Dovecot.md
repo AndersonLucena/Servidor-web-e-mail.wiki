@@ -1,5 +1,6 @@
 # Dovecot é um servidor de IMAP e POP3 open source
 
+sudo apt-get install dovecot-imapd dovecot-pop3d
 
 ![](https://github.com/AndersonLucena/Servidor-web-e-mail/blob/master/Dovecot/1.png)
 
