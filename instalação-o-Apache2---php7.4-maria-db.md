@@ -1,50 +1,94 @@
-## instalação o Apache2 - php7.4-maria db
+# Roundcube
 
-sudo apt-get install -f apache2 php7.4 mariadb-server phpmyadmin
+O Roundcube Webmail é um cliente IMAP  de código aberto baseado na web, escrito em PHP. 
+Com sua interface de usuário intuitiva e semelhante a um desktop.
+O Roundcube oferece uma maneira fácil de verificar e gerenciar seus e-mails usando o navegador da web.
 
-![](https://github.com/AndersonLucena/Servidor-web-e-mail/blob/master/Servidor%20Apache2/0.png)
+# Instalação e Configuração 
+Para realizar a instalação, deverá baixar os arquivos, extrair e mover para a pasta /var/www/html/, também vamos setar as permissões de acesso dos arquivos:
+
+sudo apt-get update
+sudo apt-get install php-xml php-mbstring php-intl php-zip php-pear zip unzip git composer
+
+sudo nano /etc/php/7.0/apache2/php.ini
+
+## Baixando o roundcube no githube
+
+wget https://github.com/roundcube/roundcubemail/releases/download/1.3.0/roundcubemail-1.3.0-complete.tar.gz
+
+## Descompacte o arquivo Roundcube.
+
+tar -xvzf roundcubemail-1.3.0-complete.tar.gz
+
+## Renomei o Roundcube
+
+sudo mv roundcubemail-1.3.0 /var/www/roundcube
+
+## altere as permissões para permitir que o Apache crie e edite os arquivos 
+
+sudo chown -R www-data:www-data /var/www/roundcube/
+sudo chmod 775 /var/www/roundcube/temp/ /var/www/roundcube/logs/
+
+## Configurando o Apache
+
+sudo cp /etc/apache2/sites-available/000-default.conf /etc/apache2/sites-available/roundcube.conf
+
+## Abra o arquivo com seu editor de texto.
+
+sudo nano /etc/apache2/sites-available/roundcube.conf
+
+/etc/apache2/sites-available/roundcube.conf
+
+<VirtualHost *:80>
+  ServerName your_server_ip_or_domain
+  DocumentRoot /var/www/roundcube
+  ServerAdmin sammy@example.com
+
+  ErrorLog ${APACHE_LOG_DIR}/roundcube-error.log
+  CustomLog ${APACHE_LOG_DIR}/roundcube-access.log combined
+
+  <Directory /var/www/roundcube>
+      Options -Indexes
+      AllowOverride All
+      Order allow,deny
+      allow from all
+  </Directory>
+</VirtualHost>
+
+## Em seguida, diga ao Apache para parar de hospedar o site padrão.
+
+sudo a2dissite 000-default
+
+sudo a2ensite roundcube
+
+sudo a2enmod rewrite
+
+sudo apache2ctl restart
+
+## Configurando o MySQL
+
+mysql -u root -p
+
+## Crie este usuário, certificando-se de alterar a senha para algo seguro
+
+CREATE USER 'roundcube'@'localhost' IDENTIFIED BY 'password';
 
 
-![](https://github.com/AndersonLucena/Servidor-web-e-mail/blob/master/Servidor%20Apache2/2.png)
+## Dê ao usuário do roundcube todas as permissões no roundcubemailbanco de dados e todas as suas tabelas.
 
-sudo /etc/init.d/apache2 status
+GRANT ALL PRIVILEGES ON roundcubemail.* to 'roundcube'@'localhost';
 
-![](https://github.com/AndersonLucena/Servidor-web-e-mail/blob/master/Servidor%20Apache2/5.png)
+## Em seguida, salve suas alterações e saia do shell interativo do MySQL.
 
-sudo /etc/init.d/mysql status
+FLUSH PRIVILEGES;
+EXIT;
 
-![](https://github.com/AndersonLucena/Servidor-web-e-mail/blob/master/Servidor%20Apache2/6.png)
+### O seguinte comando diz ao MySQL para usar nosso usuário recém-criado para ler um arquivo
 
-## criar hosts virtuais
+/var/www/roundcube/SQL/mysql.initial.sqle 
 
-sudo mkdir -p /var/www/castlevaniadigital.com/public_html
+aplicar a configuração ao banco de dados roundcubemail.
 
-sudo chown -R $USER:$USER /var/www/castlevaniadigital.com/public_html
+mysql -u roundcube -p roundcubemail < /var/www/roundcube/SQL/mysql.initial.sql
 
-nano /var/www/castlevaniadigital.com/public_html/index.html
-
-sudo cp /etc/apache2/sites-available/000-default.conf /etc/apache2/sites-available/castlevaniadigital.com.conf
-
-sudo nano /etc/apache2/sites-available/castlevaniadigital.com.conf
-
-## ativar o dominio 
-
-sudo a2ensite castlevaniadigital.com
-
-## desativar o padrão do apache 
-
-sudo a2dissite 000-default.conf
-
-##  restartar o apache 
-
-sudo systemctl reload apache2
-
-## editar arquivo host
-
-sudo nano /etc/hosts
-
-sudo /etc/init.d/apache2 restart
-
-![](https://github.com/AndersonLucena/Servidor-web-e-mail/blob/master/Servidor%20Apache2/apache.png)
-
-
+### Você será solicitado a inserir a senha do usuário do roundcube
